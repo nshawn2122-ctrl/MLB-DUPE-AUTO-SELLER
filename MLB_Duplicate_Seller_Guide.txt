@@ -1,0 +1,193 @@
+=====================================================
+  MLB THE SHOW 26 - DUPLICATE SELLER
+  A Simple Guide for Beginners
+=====================================================
+
+WHAT DOES THIS DO?
+------------------
+This tool automatically finds and sells duplicate items
+from your MLB The Show 26 inventory. It opens a nice
+web dashboard in your browser so you can watch it work.
+
+
+WHAT YOU NEED BEFORE STARTING
+-----------------------------
+1. A computer (Windows, Mac, or Linux)
+2. Python 3.8 or newer installed
+   - Download from: https://www.python.org/downloads/
+   - During install on Windows, CHECK the box that says
+     "Add Python to PATH"
+3. Google Chrome browser installed
+4. An MLB The Show 26 account linked to Xbox/PSN/Nintendo
+
+
+STEP-BY-STEP SETUP
+-------------------
+
+STEP 1: Download the Files
+   Save these 3 files into the SAME folder on your computer:
+   - web_ui.py
+   - sell_duplicates.py
+   - requirements.txt
+
+   Example: Create a folder called "MLBSeller" on your Desktop
+   and put all 3 files in there.
+
+
+STEP 2: Open a Terminal / Command Prompt
+   - WINDOWS: Press the Windows key, type "cmd", press Enter
+   - MAC: Open Spotlight (Cmd+Space), type "Terminal", press Enter
+   - LINUX: Press Ctrl+Alt+T
+
+
+STEP 3: Navigate to Your Folder
+   Type the following command and press Enter:
+
+   WINDOWS:
+      cd Desktop\MLBSeller
+
+   MAC / LINUX:
+      cd ~/Desktop/MLBSeller
+
+   (Replace "Desktop\MLBSeller" with wherever you saved the files)
+
+
+STEP 4: Install Required Packages
+   Copy and paste this command, then press Enter:
+
+      pip install -r requirements.txt
+
+   Wait for it to finish. You should see "Successfully installed..."
+   
+   NOTE: If "pip" doesn't work, try "pip3" instead:
+      pip3 install -r requirements.txt
+
+
+STEP 5: Run the Program
+   Copy and paste this command, then press Enter:
+
+      python web_ui.py
+
+   NOTE: If "python" doesn't work, try "python3" instead:
+      python3 web_ui.py
+
+
+WHAT HAPPENS NEXT
+-----------------
+1. A Chrome browser window will open automatically
+2. Your default web browser will open a dashboard at:
+   http://localhost:5000
+
+3. In the Chrome window, you'll see the MLB The Show website
+   -> Log in with your Xbox / PSN / Nintendo account
+   -> The dashboard will detect your login automatically
+
+4. The tool will scan your inventory for duplicates
+   -> This may take a minute depending on how many items you have
+
+5. A confirmation popup will appear on the dashboard
+   -> Click "Sell All" to sell the duplicates
+   -> Click "Cancel" to stop without selling anything
+
+6. Watch the progress bar as items are sold!
+
+7. When finished, you'll see a summary of:
+   - How many items were sold
+   - How many stubs you earned
+
+
+CHOOSING A SELL MODE
+--------------------
+There are two ways to sell:
+
+  MARKET SELL (default):
+    Sells items on the Community Market for the best current price.
+    You earn more stubs but it takes slightly longer.
+    
+    Command: python web_ui.py --sell-mode market
+
+  QUICK SELL:
+    Instantly sells items for their quick sell value.
+    Less stubs but faster and guaranteed to sell.
+    
+    Command: python web_ui.py --sell-mode quick
+
+
+CHANGING THE THEME
+------------------
+The dashboard has 4 visual themes you can switch between:
+
+  1. CYBERPUNK - Neon green/purple/pink (default)
+  2. OCEAN    - Cool blues and teals
+  3. CRIMSON  - Red/orange/gold fire tones
+  4. ARCTIC   - Clean light mode
+
+To change: Look at the top-right corner of the dashboard.
+Click the "Theme" dropdown and pick the one you like.
+Your choice is saved automatically for next time.
+
+
+PAGINATION
+----------
+If you have lots of duplicates, the table shows 100 items
+per page. Use the page buttons at the bottom of the table
+to navigate between pages.
+
+
+CHANGING THE PORT (OPTIONAL)
+----------------------------
+If port 5000 is already in use on your computer, you can
+change it:
+
+   python web_ui.py --port 8080
+
+Then open http://localhost:8080 in your browser.
+
+
+TROUBLESHOOTING
+---------------
+
+PROBLEM: "python is not recognized"
+FIX: Python isn't installed or not in your PATH.
+     Reinstall Python and make sure to check
+     "Add Python to PATH" during installation.
+
+PROBLEM: "pip is not recognized"  
+FIX: Try using "pip3" instead of "pip".
+     Or try: python -m pip install -r requirements.txt
+
+PROBLEM: Chrome doesn't open
+FIX: Make sure Google Chrome is installed.
+     The tool needs Chrome specifically (not Edge, Firefox, etc.)
+
+PROBLEM: "ModuleNotFoundError: No module named '...'"
+FIX: You forgot to install the packages. Run:
+     pip install -r requirements.txt
+
+PROBLEM: The dashboard says "Waiting for login..." forever
+FIX: Look for the Chrome window that opened and log in there.
+     If no Chrome window appeared, close everything and try again.
+
+PROBLEM: "Address already in use"
+FIX: Another program is using port 5000. Either:
+     - Close the other program, or
+     - Use a different port: python web_ui.py --port 8080
+
+PROBLEM: Sell orders are failing
+FIX: This can happen if:
+     - The MLB The Show servers are busy (try again later)
+     - Your session expired (restart the program and log in again)
+     - Items can't be sold on the market (try --sell-mode quick)
+
+
+QUICK REFERENCE
+---------------
+  Start (market sell):   python web_ui.py
+  Start (quick sell):    python web_ui.py --sell-mode quick
+  Custom port:           python web_ui.py --port 8080
+  Both options:          python web_ui.py --sell-mode quick --port 8080
+
+
+=====================================================
+  That's it! Happy selling!
+=====================================================
